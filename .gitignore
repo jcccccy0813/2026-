@@ -1,0 +1,91 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+!.env.default
+appsettings.Development.json
+*.user
+*.suo
+*.rsuser
+
+# IDE and editor metadata
+.idea/
+.vscode/
+.vs/
+*.swp
+*.swo
+
+# Logs and runtime output
+logs/
+*.log
+*.tmp
+*.temp
+*.pid
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives, installers, and documents not needed for source
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.msi
+*.exe
+*.iso
+*.pdf
+*.doc
+*.docx
+
+# Node / Vue
+node_modules/
+dist/
+.vite/
+.cache/
+coverage/
+frontend-vue/temp/
+frontend-vue/.env
+frontend-vue/.env.*
+
+# Python / Flask
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+build/
+backend-flask/src/logs/
+backend-flask/src/*.spec
+backend-flask/src/*.egg-info/
+backend-flask/*.pyproj.user
+
+# .NET
+bin/
+obj/
+TestResults/
+packages/
+backend-dotnet/WebAppCore/wwwroot/lib/
+backend-dotnet/WebAppCore/UploadFilePath/
+backend-dotnet/WebAppCore/Properties/PublishProfiles/*.user
+
+# Java / Maven / RuoYi
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.settings/
+.classpath
+.project
+backend-ruoyi/ruoyi-ui/
+
+# VCS metadata from source projects
+.svn/

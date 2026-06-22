@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.prjproject.mapper.PrjProjectMapper">
+
+    <resultMap id="PrjProjectResult" type="com.ruoyi.prjproject.domain.PrjProject">
+        <id property="Id" column="Id"/>
+        <result property="PrjName" column="PrjName"/>
+        <result property="PrjCode" column="PrjCode"/>
+        <result property="PrjType" column="PrjType"/>
+        <result property="PrjStatus" column="PrjStatus"/>
+        <result property="PrjDesc" column="PrjDesc"/>
+        <result property="Manager" column="Manager"/>
+        <result property="Money" column="Money"/>
+        <result property="Remark" column="Remark"/>
+        <result property="CreateTime" column="CreateTime"/>
+    </resultMap>
+
+    <!-- 完全匹配你的库：project_info + 模糊查询 -->
+    <select id="selectPrjProjectList" parameterType="PrjProject" resultType="PrjProject">
+        select
+        Id,
+        PrjName,
+        PrjCode,
+        PrjType,
+        PrjStatus,
+        PrjDesc,
+        Manager,
+        Money,
+        Remark,
+        CreateTime
+        from project_info
+        <where>
+            <if test="prjName != null and prjName != ''">
+                AND PrjName LIKE CONCAT('%', #{prjName}, '%')
+            </if>
+            <if test="prjStatus != null and prjStatus != ''">
+                AND PrjStatus = #{prjStatus}
+            </if>
+        </where>
+    </select>
+    <insert id="insertPrjProject">
+        INSERT INTO project_info (PrjName, PrjCode, PrjType, PrjStatus, PrjDesc, Manager, Money, Remark, CreateTime)
+        VALUES (#{PrjName}, #{PrjCode}, #{PrjType}, #{PrjStatus}, #{PrjDesc}, #{Manager}, #{Money}, #{Remark}, NOW())
+    </insert>
+
+    <update id="updatePrjProject">
+        UPDATE project_info
+        SET PrjName=#{PrjName}, PrjCode=#{PrjCode}, PrjType=#{PrjType}, PrjStatus=#{PrjStatus},
+            PrjDesc=#{PrjDesc}, Manager=#{Manager}, Money=#{Money}, Remark=#{Remark}
+        WHERE Id=#{Id}
+    </update>
+
+    <delete id="deletePrjProjectById">
+        DELETE FROM project_info WHERE Id=#{id}
+    </delete>
+
+</mapper>
